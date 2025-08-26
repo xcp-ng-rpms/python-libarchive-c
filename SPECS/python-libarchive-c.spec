@@ -1,6 +1,6 @@
 Name:          python-libarchive-c
 Version:       2.5
-Release:       2%{?dist}
+Release:       2.1%{?dist}
 Summary:       Python interface to libarchive
 License:       CC0
 URL:           https://github.com/Changaco/python-libarchive-c
@@ -15,7 +15,7 @@ BuildRequires: python-setuptools
 BuildRequires: python-devel
 BuildRequires: pytest
 BuildRequires: glibc-common
-Requires:      libarchive
+Requires:      libarchive-devel
 BuildArch:     noarch
 
 %description
@@ -45,6 +45,10 @@ dynamically load and access the C library.
 %{python_sitelib}/libarchive*
 
 %changelog
+* Tue Aug 26 2025 Yann Dirson <yann.dirson@vates.tech> - 2.5-2.1
+- Require libarchive-devel, not libarchive, since find_library wants to open
+  the libarchive.so symlimk
+
 * Mon Feb 27 2017 Christian Lindig <christian.lindig@citrix.com> - 2.5-2
 - Download from internal mirror
 
